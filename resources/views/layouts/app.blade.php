@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +8,23 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <x-navbar />
+
+    <nav>
+        @guest
+            <a href="{{ route('register') }}">Register</a>
+            <a href="{{ route('login') }}">Login</a>
+        @endguest
+
+        @auth
+            <a href="{{ route('courses.index') }}">Courses</a>
+            <a href="{{ route('students.index') }}">Students</a>
+
+            <form action="{{ route('logout') }}" method="POST">
+                @csrf
+                <button type="submit">Logout</button>
+            </form>
+        @endauth
+    </nav>
 
     <main class="container">
         <x-alert />
@@ -15,5 +32,6 @@
     </main>
 
     <x-footer />
+
 </body>
 </html>

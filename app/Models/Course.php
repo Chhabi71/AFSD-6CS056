@@ -21,4 +21,10 @@ return [
 'fee' => 'decimal:2',
 ];
 }
+
+public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
 }
