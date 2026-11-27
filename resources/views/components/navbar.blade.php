@@ -1,46 +1,59 @@
 
-<nav>
+<nav class="navbar">
+    <div class="navbar-inner">
 
-    @guest
-
-        <a href="{{ route('register') }}">
-            Register
+        <a href="{{ auth()->check() ? route('courses.index') : route('login') }}"
+           class="brand">
+            <span class="brand-icon">T</span>
+            <span>
+                Training<span class="brand-light">Institute</span>
+                <small>MANAGEMENT SYSTEM</small>
+            </span>
         </a>
 
-        <a href="{{ route('login') }}">
-            Login
-        </a>
+        <div class="nav-links">
 
-    @endguest
+            @guest
+                <a href="{{ route('login') }}"
+                   class="{{ request()->routeIs('login') ? 'active' : '' }}">
+                    Login
+                </a>
 
+                <a href="{{ route('register') }}"
+                   class="nav-register">
+                    Get Started
+                </a>
+            @endguest
 
-    @auth
+            @auth
+                <a href="{{ route('courses.index') }}"
+                   class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
+                    Courses
+                </a>
 
-        <a href="{{ route('courses.index') }}">
-            Courses
-        </a>
+                <a href="{{ route('students.index') }}"
+                   class="{{ request()->routeIs('students.*') ? 'active' : '' }}">
+                    Students
+                </a>
 
-        <a href="{{ route('students.index') }}">
-            Students
-        </a>
+                <div class="user-menu">
+                    <span class="user-avatar">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </span>
 
-        <span>
-            Welcome, {{ auth()->user()->name }}
-        </span>
+                    <span class="user-name">
+                        {{ auth()->user()->name }}
+                    </span>
+                </div>
 
-        <form
-            method="POST"
-            action="{{ route('logout') }}"
-            style="display: inline;"
-        >
-            @csrf
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+                    <button type="submit" class="logout-button">
+                        Logout
+                    </button>
+                </form>
+            @endauth
 
-            <button type="submit">
-                Logout
-            </button>
-
-        </form>
-
-    @endauth
-
+        </div>
+    </div>
 </nav>

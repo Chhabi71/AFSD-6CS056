@@ -1,31 +1,31 @@
-@props(['title' => 'Home'])
 
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ $title }} | Training Institute</title>
-<link rel="stylesheet" href="{{ asset('css/app.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+
+    <title>@yield('title', 'Home') | Training Institute</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
+
 <body>
-<x-navbar />
 
-<main class="container">
-    @auth
-    <a href="{{ route('courses.index') }}">Courses</a>
-    <a href="{{ route('students.index') }}">Students</a>
+    <x-navbar />
 
-    <form action="{{ route('logout') }}" method="POST">
-        @csrf
-        <button type="submit">Logout</button>
-    </form>
-@endauth
-<x-alert />
-{{ $slot }}
+    <main class="container">
+        <x-alert />
+        @yield('content')
+    </main>
 
-</main>
+    <x-footer />
 
-<x-footer />
 </body>
 </html>
